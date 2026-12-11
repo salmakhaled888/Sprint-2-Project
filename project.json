@@ -4,6 +4,8 @@
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
+    "UiPath.Credentials.Activities": "[4.0.0]",
+    "UiPath.Mail.Activities": "[2.13.0-preview]",
     "UiPath.System.Activities": "[26.10.2]",
     "UiPath.UIAutomation.Activities": "[24.10.19]"
   },
