@@ -12,3 +12,6 @@
 # Logs & temporary files
 **/*.log
 *.xaml.local
+
+.screenshots/
+.storage/
