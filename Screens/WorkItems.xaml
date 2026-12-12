@@ -129,11 +129,7 @@
   </sap:WorkflowViewStateService.ViewState>
   <Sequence DisplayName="WorkItems" sap:VirtualizedContainerService.HintSize="2196,2077" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Int32" Name="pagesCount">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="12" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="[12]" Name="pagesCount" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtPage" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -150,11 +146,7 @@
           </ActivityAction.Argument>
           <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="2162,1721" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:Int32" Name="currentPage">
-                <Variable.Default>
-                  <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-                </Variable.Default>
-              </Variable>
+              <Variable x:TypeArguments="x:Int32" Default="[0]" Name="currentPage" />
               <Variable x:TypeArguments="s:String[]" Name="listPagesCount" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
@@ -177,7 +169,7 @@
                 </uix:VerifyExecutionOptions>
               </uix:NClick.VerifyOptions>
             </uix:NClick>
-            <ui:InterruptibleDoWhile CurrentIndex="[currentPage]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="2128,1407" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1">
+            <ui:InterruptibleDoWhile Condition="[currentPage + 1 &lt; pagesCount]" CurrentIndex="[currentPage]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="2128,1432" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1">
               <ui:InterruptibleDoWhile.Body>
                 <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="2126,1308" sap2010:WorkflowViewState.IdRef="Sequence_34">
                   <sap:WorkflowViewStateService.ViewState>
@@ -263,9 +255,6 @@
                   </uix:NCheckState>
                 </Sequence>
               </ui:InterruptibleDoWhile.Body>
-              <ui:InterruptibleDoWhile.Condition>
-                <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="currentPage + 1 &lt; pagesCount" />
-              </ui:InterruptibleDoWhile.Condition>
             </ui:InterruptibleDoWhile>
           </Sequence>
         </ActivityAction>
