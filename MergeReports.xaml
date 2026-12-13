@@ -125,7 +125,6 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Start" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;MergeReports started for &quot; + in_TaxID + &quot;, &quot; + in_MonthlyFiles.Length.ToString + &quot; files&quot;]" />
     <If Condition="[in_MonthlyFiles Is Nothing OrElse in_MonthlyFiles.Length = 0]" DisplayName="If No Files" sap:VirtualizedContainerService.HintSize="486.4,336" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
@@ -138,6 +137,7 @@
         </Sequence>
       </If.Then>
     </If>
+    <ui:LogMessage DisplayName="Log Start" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;MergeReports for &quot; + in_TaxID + &quot;, &quot; + in_MonthlyFiles.Length.ToString + &quot; files started&quot;]" />
     <Assign DisplayName="Assign Yearly Path" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[out_YearlyFilePath]</OutArgument>
