@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="UploadYearly" this:UploadYearly.in_Year="[2025]" this:UploadYearly.in_TaxID="[&quot;RO345879&quot;]" this:UploadYearly.in_FilePath="[&quot;C:\Users\hagar\Desktop\RAYA Ai&amp;automation\sprint_2\Sprint 2 project\Sprint 02 - Sprint Project.pdf&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="UploadYearly" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_UploadID" Type="OutArgument(x:String)" />
     <x:Property Name="in_Year" Type="InArgument(x:Int32)" />
@@ -116,9 +116,10 @@
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Uploads the yearly report and returns the Upload ID." DisplayName="UploadYearly" sap:VirtualizedContainerService.HintSize="1419.2,6492" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Uploads the yearly report and returns the Upload ID." DisplayName="UploadYearly" sap:VirtualizedContainerService.HintSize="1419.2,3979.9999999999995" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strRawUploadMessage" />
     </Sequence.Variables>
@@ -142,19 +143,19 @@
         </Sequence>
       </If.Then>
     </If>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - ACME System 1" sap:VirtualizedContainerService.HintSize="1419.2,5752.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="903d9892-04b3-4245-a410-7e8e5a1f21ec" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser - ACME System 1" sap:VirtualizedContainerService.HintSize="1419.2,3240.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="903d9892-04b3-4245-a410-7e8e5a1f21ec" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1385.6,5512.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1385.6,3000.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NCheckState DisplayName="Check App State - Dashboard displayed" sap:VirtualizedContainerService.HintSize="1352,603.2" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
+            <uix:NCheckState DisplayName="Check App State - Dashboard displayed" sap:VirtualizedContainerService.HintSize="1352,56.8" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
               <uix:NCheckState.IfExists>
                 <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <sap:WorkflowViewStateService.ViewState>
@@ -179,12 +180,18 @@
               <uix:NCheckState.Target>
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com" ContentHash="RHMbvOGVrkqRsQnN-7x_NQ" DesignTimeRectangle="247, 273, 1425, 61" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='H1' visibleinnertext='Dashboard' /&gt;" Guid="d7d78ae1-e5a0-4508-8639-cc081d80d7a0" ImageBase64="" InformativeScreenshot="a8bff857ff3d15cf2ede55f25eb67144.png" Reference="bPYFDmlke0aiKnSGc2DOMw/XMv0KuciCU2LxzMUZNhXDg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Dashboard' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="228, 160, 203, 63" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='A' aaname='ACME System 1' visibleinnertext='ACME System 1' /&gt;" Guid="6a197344-65d7-4873-b29c-9537e9e2cb3a" ImageBase64="" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
                 </uix:TargetAnchorable>
               </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </uix:NCheckState>
             <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click - Reports menu button" sap:VirtualizedContainerService.HintSize="1352,225.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Version="V4">
               <uix:NClick.Target>
@@ -225,7 +232,7 @@
                   <uix:VerifyExecutionOptions.Target>
                     <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" DesignTimeRectangle="344, 523, 606, 42" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='vendorTaxID' tag='INPUT' type='text' /&gt;" Guid="88b36628-abfa-46a3-a3a0-2d7a9203aca7" ImageBase64="" InformativeScreenshot="c6acadbc526c7df2e2d03bfacd3cbf3e.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                       <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                           <uix:Target DesignTimeRectangle="344, 492, 116, 25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' aaname='Vendor TaxID:' /&gt;" Guid="48e5c0e8-2ed5-4a70-80cb-5c3d34b1681f" ImageBase64="" SearchSteps="Selector" />
                         </scg:List>
                       </uix:TargetAnchorable.Anchors>
@@ -237,7 +244,7 @@
                 </uix:VerifyExecutionOptions>
               </uix:NClick.VerifyOptions>
             </uix:NClick>
-            <uix:NCheckState DisplayName="Check App State - Upload page loaded" sap:VirtualizedContainerService.HintSize="1352,603.2" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
+            <uix:NCheckState DisplayName="Check App State - Upload page loaded" sap:VirtualizedContainerService.HintSize="1352,56.8" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
               <uix:NCheckState.IfExists>
                 <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
                   <sap:WorkflowViewStateService.ViewState>
@@ -268,6 +275,12 @@
                   </uix:TargetAnchorable.Anchors>
                 </uix:TargetAnchorable>
               </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </uix:NCheckState>
             <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into - Vendor TaxID" EmptyFieldMode="MultiLine" sap:VirtualizedContainerService.HintSize="1352,286.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Text="[in_TaxID]" Version="V4">
               <uix:NTypeInto.Target>
@@ -326,7 +339,7 @@
                   <uix:VerifyExecutionOptions.Target>
                     <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" DesignTimeRectangle="234, 533, 364, 20" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;" Guid="d983d878-95ee-4535-a173-104f65617590" ImageBase64="" InformativeScreenshot="4240b6079815d20c16959eeb74d2f6b1.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                       <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                           <uix:Target DesignTimeRectangle="157, 533, 67, 20" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='1090' aaname='File name:' /&gt;" Guid="ba402c13-3bb2-48be-96ee-9956f325a93d" ImageBase64="" SearchSteps="Selector" />
                         </scg:List>
                       </uix:TargetAnchorable.Anchors>
@@ -338,7 +351,7 @@
                 </uix:VerifyExecutionOptions>
               </uix:NClick.VerifyOptions>
             </uix:NClick>
-            <uix:NCheckState DisplayName="Check App State - File dialog opened" sap:VirtualizedContainerService.HintSize="1352,603.2" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
+            <uix:NCheckState DisplayName="Check App State - File dialog opened" sap:VirtualizedContainerService.HintSize="1352,56.8" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="10" Version="V4">
               <uix:NCheckState.IfExists>
                 <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_10">
                   <sap:WorkflowViewStateService.ViewState>
@@ -363,18 +376,24 @@
               <uix:NCheckState.Target>
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="tgeOUgf-gU6GJoniktT8og" DesignTimeRectangle="234, 533, 364, 20" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' aaname='File name:' /&gt;" Guid="8eff42f7-790e-48bb-90ef-4640565ce20e" ImageBase64="" InformativeScreenshot="54e0e533780890d01e13b2016c131f2d.png" IsResponsive="True" Reference="bPYFDmlke0aiKnSGc2DOMw/JzQdst6e9UOtyo_jrQP20w" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="157, 533, 67, 20" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='1090' title='File &amp;amp;name:' aaname='File name:' /&gt;" Guid="1ae2dc39-d562-439e-a7bc-6273cc2bc4fa" ImageBase64="" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
                 </uix:TargetAnchorable>
               </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </uix:NCheckState>
             <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into - File name (full path)" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1352,286.4" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Text="[System.IO.Path.GetFullPath(in_FilePath)]" Version="V4">
               <uix:NTypeInto.Target>
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="63CJKiU3kE6f7xPc_fc9kQ" DesignTimeRectangle="234, 533, 364, 20" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' aaname='File name:' /&gt;" Guid="76ff3123-c611-4e9a-bf88-f4e1e4597312" ImageBase64="" InformativeScreenshot="7fe7a18a32010729ac644b135b0989f1.png" IsResponsive="True" Reference="bPYFDmlke0aiKnSGc2DOMw/-Yk44FNEL06LZ4DTGr5F1Q" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="157, 533, 67, 20" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='1090' title='File &amp;amp;name:' aaname='File name:' /&gt;" Guid="497e1fbe-fd99-4e63-894c-42c38075e849" ImageBase64="" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
@@ -395,7 +414,7 @@
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="4IxsGUw-o0O9NWeYolPW5w" DesignTimeRectangle="637, 565, 110, 33" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Open' aaname='Open' cls='Button' /&gt;" Guid="1edc6218-ce9f-4011-90f8-b9a099ae8926" ImageBase64="" InformativeScreenshot="8bee268450356bfeadbe88ca3cf80c35.png" Reference="bPYFDmlke0aiKnSGc2DOMw/DYVk_M-GCEqKcPt9OmGu3g" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                   <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                       <uix:Target DesignTimeRectangle="762, 565, 110, 33" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='Cancel' aaname='Cancel' cls='Button' /&gt;" Guid="872abfa0-7708-40d4-bdca-e83ede0d3d37" ImageBase64="" SearchSteps="Selector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
@@ -409,7 +428,7 @@
                   <uix:VerifyExecutionOptions.Target>
                     <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="UziUjeo3J0eko1l0-3E-uw" DesignTimeRectangle="344, 737, 145, 42" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl id='buttonUpload' tag='BUTTON' aaname='Upload Report' /&gt;" Guid="20f3a330-876a-455f-84df-e61a40042476" ImageBase64="" InformativeScreenshot="663f402e0348a4034168366dbdb9871b.png" Reference="bPYFDmlke0aiKnSGc2DOMw/QtezUNsAo0WJDSL7R-A6Ng" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                       <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                           <uix:Target DesignTimeRectangle="344, 893, 1250, 25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='P' aaname='Copyright © 2026 ACME Systems' /&gt;" Guid="4b6997fb-8789-464b-bc2b-8d5a8f578d1f" ImageBase64="" SearchSteps="Selector" />
                         </scg:List>
                       </uix:TargetAnchorable.Anchors>
@@ -439,7 +458,7 @@
                   <uix:VerifyExecutionOptions.Target>
                     <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" DesignTimeRectangle="714, 178, 510, 51" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='Report was uploaded*' role='text' /&gt;" Guid="c8e3eff7-a9ad-4af6-91a5-a9965feb0e62" ImageBase64="" InformativeScreenshot="37ffb59d10812c047912999cbb3a40f1.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report - Google Chrome' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                       <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                           <uix:Target DesignTimeRectangle="714, 138, 510, 31" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' /&gt;" Guid="9bb543b0-1ded-4451-b598-cfc9ce6d57d3" ImageBase64="" SearchSteps="Selector" />
                         </scg:List>
                       </uix:TargetAnchorable.Anchors>
@@ -451,7 +470,7 @@
                 </uix:VerifyExecutionOptions>
               </uix:NClick.VerifyOptions>
             </uix:NClick>
-            <uix:NCheckState DisplayName="Check App State - Upload confirmation alert" sap:VirtualizedContainerService.HintSize="1352,1751.2" sap2010:WorkflowViewState.IdRef="NCheckState_4" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="15" Version="V4">
+            <uix:NCheckState DisplayName="Check App State - Upload confirmation alert" sap:VirtualizedContainerService.HintSize="1352,56.8" sap2010:WorkflowViewState.IdRef="NCheckState_4" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="15" Version="V4">
               <uix:NCheckState.IfExists>
                 <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,1508" sap2010:WorkflowViewState.IdRef="Sequence_12">
                   <sap:WorkflowViewStateService.ViewState>
@@ -475,7 +494,7 @@
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="gpHx8XqEREy44ZjR3F0imQ" DesignTimeRectangle="1144, 248, 80, 49" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' text='OK' /&gt;" Guid="f46a041c-516e-4f90-8e9f-7a57e3f741ae" ImageBase64="" InformativeScreenshot="e1b6c776a4f36540520894258afd94a7.png" Reference="bPYFDmlke0aiKnSGc2DOMw/HA6XnxXY_ECcOW5MGJvmDA" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report - Google Chrome' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                         <uix:TargetAnchorable.Anchors>
-                          <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                             <uix:Target DesignTimeRectangle="714, 138, 510, 31" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' text='acme-test.uipath.com says' /&gt;" Guid="3674ac42-0589-4f86-a6aa-75db25a52b48" ImageBase64="" SearchSteps="Selector" />
                           </scg:List>
                         </uix:TargetAnchorable.Anchors>
@@ -489,7 +508,7 @@
                         <uix:VerifyExecutionOptions.Target>
                           <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="-s_xdVn01UCaAQ2XY5Am1Q" DesignTimeRectangle="344, 737, 145, 42" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl id='buttonUpload' tag='BUTTON' aaname='Upload Report' /&gt;" Guid="d4c0df5d-445c-4c15-8d60-9c5875bf63c4" ImageBase64="" InformativeScreenshot="83fb083b4e652de21fa3b7d6b8300e50.png" Reference="bPYFDmlke0aiKnSGc2DOMw/LdbO0BRNrkmNLFMIyqwafg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
                             <uix:TargetAnchorable.Anchors>
-                              <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                                 <uix:Target DesignTimeRectangle="344, 893, 1250, 25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='P' aaname='Copyright © 2026 ACME Systems' /&gt;" Guid="5acfb82a-5769-43d0-b227-58bb235d60e3" ImageBase64="" SearchSteps="Selector" />
                               </scg:List>
                             </uix:TargetAnchorable.Anchors>
@@ -538,6 +557,65 @@
               </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="No-D5rxLtkGvA406MMfbRQ" DesignTimeRectangle="680, 107, 578, 226" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl role='pane' /&gt;" Guid="982cad60-2343-412d-9d4e-c98040a8b17c" ImageBase64="" InformativeScreenshot="9cafb46a6bd1b7d5aceec8cc0411d8fc.png" Reference="bPYFDmlke0aiKnSGc2DOMw/MACoyd7-yEWQ7SL0_tzTmA" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report - Google Chrome' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Navigate Back to Home Page" sap:VirtualizedContainerService.HintSize="1352,225.6" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Version="V4">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="U4o6_LFdTU6IKIUk4_7sPg" DesignTimeRectangle="275, 371, 47, 20" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Home' href='https://acme-test.uipath.com' tag='A' /&gt;" Guid="ab7ea6c9-f869-44ad-a00a-68a7787b2ab2" ImageBase64="" InformativeScreenshot="71b9daca71f1202d89711d9a5be0d38b.png" Reference="bPYFDmlke0aiKnSGc2DOMw/Ug9LjU44a0-eOAr-3XSNBw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="327, 369, 264, 25" ElementType="ListItem" FullSelectorArgument="&lt;webctrl visibleinnertext='Home Reports - Upload Yearly Report' /&gt;&lt;webctrl isleaf='1' tag='LI' /&gt;" Guid="327e6495-5100-4143-be99-33b089430e6a" ImageBase64="" SearchSteps="Selector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NCheckState DisplayName="Check App State - Home Dashboard displayed" sap:VirtualizedContainerService.HintSize="1352,596" sap2010:WorkflowViewState.IdRef="NCheckState_5" ScopeIdentifier="903d9892-04b3-4245-a410-7e8e5a1f21ec" Timeout="15" Version="V4">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,230.4" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log - Dashboard confirmed" sap:VirtualizedContainerService.HintSize="616,168.8" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;We are back to the ACME Dashboard from Upload Yearly report, ready to access Work Item Details&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="649.6,352.8" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Warn - Dashboard not detected" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Error" Message="[&quot;The ACME Dashboard not detected, cannot access Work Item Details&quot;]" />
+                  <Throw DisplayName="Throw - Dashboard not found" Exception="[New Exception(&quot;The ACME Dashboard not detected, cannot access Work Item Details&quot;)]" sap:VirtualizedContainerService.HintSize="616,115.2" sap2010:WorkflowViewState.IdRef="Throw_7" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com" ContentHash="2p4iAoR-iEi5mT1zm2bJQw" DesignTimeRectangle="247, 273, 1425, 61" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='H1' visibleinnertext='Dashboard' /&gt;" Guid="59f2df97-2d70-41d2-b82c-2519d06d3d58" ImageBase64="" InformativeScreenshot="9e19745f3d82334721fd01c606974182.png" Reference="bPYFDmlke0aiKnSGc2DOMw/LaEwSH8BLEuXQLHNEdZLvA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Dashboard' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="228, 160, 203, 63" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='A' aaname='ACME System 1' /&gt;" Guid="38a6f092-dd28-4cb7-bd96-bdab0a3e289e" ImageBase64="" SearchSteps="Selector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
               </uix:NCheckState.Target>
             </uix:NCheckState>
           </Sequence>
