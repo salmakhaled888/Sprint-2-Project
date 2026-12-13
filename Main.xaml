@@ -106,9 +106,13 @@
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="977.2,7506.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="878.8000000000001,8309.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" Name="strNotifyEmail" />
+      <Variable x:TypeArguments="x:String" Name="strNotifyEmail">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;sherifahmmed314@gmail.com&quot;" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:String" Name="strUploadID" />
       <Variable x:TypeArguments="x:String" Name="strYearlyFile" />
       <Variable x:TypeArguments="s:String[]" Name="arrMonthlyFiles" />
@@ -180,7 +184,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error" Message="[&quot;Business Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Fatal" Message="[&quot;Business Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -196,7 +200,7 @@
                         <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                       </uix:NTakeScreenshot.SavedTo>
                     </uix:NTakeScreenshot>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;System Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Fatal" Message="[&quot;System Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Else>
               </If>
@@ -206,6 +210,8 @@
                   <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.ToString]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_To">[strNotifyEmail]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpPassword">[strGmailpassword]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpUser">[strGmailUser]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -230,7 +236,7 @@
         </Sequence>
       </TryCatch.Finally>
     </TryCatch>
-    <TryCatch DisplayName="get items datatable and filter open WI4 items" sap:VirtualizedContainerService.HintSize="556.8,1796" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+    <TryCatch DisplayName="get items datatable and filter open WI4 items" sap:VirtualizedContainerService.HintSize="556.8,1915.2" sap2010:WorkflowViewState.IdRef="TryCatch_5">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -270,7 +276,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,1227.2" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,1346.4" sap2010:WorkflowViewState.IdRef="Sequence_16">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -291,7 +297,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;Business Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Fatal" Message="[&quot;Business Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -307,20 +313,22 @@
                         <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                       </uix:NTakeScreenshot.SavedTo>
                     </uix:NTakeScreenshot>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;System Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Fatal" Message="[&quot;System Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Else>
               </If>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[strScreenshotPath]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.ToString]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_To">[strNotifyEmail]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpPassword">[strGmailpassword]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpUser">[strGmailUser]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -352,7 +360,7 @@
         </Sequence>
       </TryCatch.Finally>
     </TryCatch>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="556.8,4059.2" sap2010:WorkflowViewState.IdRef="TryCatch_7">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="556.8,4743.2" sap2010:WorkflowViewState.IdRef="TryCatch_7">
       <TryCatch.Try>
         <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="555.2,3270.4" sap2010:WorkflowViewState.IdRef="Sequence_23">
           <sap:WorkflowViewStateService.ViewState>
@@ -495,13 +503,15 @@
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Error" Message="[&quot;Business Exception: &quot; + exception.Message]" />
-                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_23" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
+                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Warn" Message="[&quot;Business Exception: &quot; + exception.Message]" />
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_25" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
                                     <ui:InvokeWorkflowFile.Arguments>
                                       <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[strScreenshotPath]</InArgument>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.Message + "Tax ID" + strTaxID]</InArgument>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name + strWIID]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name]</InArgument>
                                       <InArgument x:TypeArguments="x:String" x:Key="in_To">[strNotifyEmail]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpPassword">[strGmailpassword]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpUser">[strGmailUser]</InArgument>
                                     </ui:InvokeWorkflowFile.Arguments>
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -520,18 +530,20 @@
                                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Error" Message="[&quot;System Exception: &quot; + exception.Message]" />
+                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Fatal" Message="[&quot;System Exception: &quot; + exception.Message]" />
                                   <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Screenshots\&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_3" Version="V4">
                                     <uix:NTakeScreenshot.SavedTo>
                                       <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                                     </uix:NTakeScreenshot.SavedTo>
                                   </uix:NTakeScreenshot>
-                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_26" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
                                     <ui:InvokeWorkflowFile.Arguments>
                                       <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[strScreenshotPath]</InArgument>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.Message]</InArgument>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name + strWIID]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name]</InArgument>
                                       <InArgument x:TypeArguments="x:String" x:Key="in_To">[strNotifyEmail]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpPassword">[strGmailpassword]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpUser">[strGmailUser]</InArgument>
                                     </ui:InvokeWorkflowFile.Arguments>
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -577,16 +589,16 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="555.2,429.6" sap2010:WorkflowViewState.IdRef="Sequence_24">
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="555.2,1113.6" sap2010:WorkflowViewState.IdRef="Sequence_24">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <If Condition="[TypeOf exception Is UiPath.Core.BusinessRuleException]" sap:VirtualizedContainerService.HintSize="521.6,56.8" sap2010:WorkflowViewState.IdRef="If_5">
+              <If Condition="[TypeOf exception Is UiPath.Core.BusinessRuleException]" sap:VirtualizedContainerService.HintSize="521.6,621.6" sap2010:WorkflowViewState.IdRef="If_5">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -597,7 +609,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[&quot;Business Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Fatal" Message="[&quot;Business Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -608,25 +620,27 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Error" Message="[&quot;System Exception: &quot; + exception.Message]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Fatal" Message="[&quot;System Exception: &quot; + exception.Message]" />
                   </Sequence>
                 </If.Else>
               </If>
-              <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Screenshots\&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_4" Version="V4">
+              <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Screenshots\&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="521.6,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_4" Version="V4">
                 <uix:NTakeScreenshot.SavedTo>
                   <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                 </uix:NTakeScreenshot.SavedTo>
               </uix:NTakeScreenshot>
-              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="521.6,48" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendExceptionEmail - Invoke Workflow File (SendExceptionEmail.xaml)" sap:VirtualizedContainerService.HintSize="521.6,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_27" UnSafe="False" WorkflowFileName="SendExceptionEmail.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
                   <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[strScreenshotPath]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_Body">[exception.ToString]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[exception.GetType().Name]</InArgument>
                   <InArgument x:TypeArguments="x:String" x:Key="in_To">[strNotifyEmail]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpPassword">[strGmailpassword]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_strSmtpUser">[strGmailUser]</InArgument>
                 </ui:InvokeWorkflowFile.Arguments>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
