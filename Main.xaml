@@ -108,6 +108,11 @@
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="878.8000000000001,8309.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strScreenShotName">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Screenshots&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="x:String" Default="[&quot;sherifahmmed314@gmail.com&quot;]" Name="strNotifyEmail" />
       <Variable x:TypeArguments="x:String" Name="strUploadID" />
       <Variable x:TypeArguments="x:String" Name="strYearlyFile" />
@@ -191,7 +196,7 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Data\Screenshots&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" Version="V4">
+                    <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[strScreenShotName]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" Version="V4">
                       <uix:NTakeScreenshot.SavedTo>
                         <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                       </uix:NTakeScreenshot.SavedTo>
@@ -304,7 +309,7 @@
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Data\Screenshots&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_2" Version="V4">
+                    <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[strScreenShotName]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_2" Version="V4">
                       <uix:NTakeScreenshot.SavedTo>
                         <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                       </uix:NTakeScreenshot.SavedTo>
@@ -527,7 +532,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Fatal" Message="[&quot;System Exception: &quot; + exception.Message]" />
-                                  <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Data\Screenshots&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_3" Version="V4">
+                                  <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[strScreenShotName]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="416,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_3" Version="V4">
                                     <uix:NTakeScreenshot.SavedTo>
                                       <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                                     </uix:NTakeScreenshot.SavedTo>
@@ -620,7 +625,7 @@
                   </Sequence>
                 </If.Else>
               </If>
-              <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[&quot;Screenshots\&quot; + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd_HHmmss&quot;) + &quot;.png&quot;]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="521.6,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_4" Version="V4">
+              <uix:NTakeScreenshot DisplayName="Take Screenshot" FileName="[strScreenShotName]" FileNameMode="None" sap:VirtualizedContainerService.HintSize="521.6,264.8" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_4" Version="V4">
                 <uix:NTakeScreenshot.SavedTo>
                   <OutArgument x:TypeArguments="x:String">[strScreenshotPath]</OutArgument>
                 </uix:NTakeScreenshot.SavedTo>
