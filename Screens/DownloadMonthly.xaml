@@ -128,9 +128,11 @@
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Starts and ends on the ACME Dashboard. Downloads the monthly reports of in_Year for in_TaxID into in_DownloadFolder. Check App State tells a downloaded month (Save As dialog) from a missing one (alert), and missing months are skipped. Throws a BusinessRuleException if no month exists. Requires the Chrome setting &quot;Ask where to save each file before downloading&quot; = ON." DisplayName="DownloadMonthly" sap:VirtualizedContainerService.HintSize="2190.4,6766.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Starts and ends on the ACME Dashboard. Downloads the monthly reports of in_Year for in_TaxID into in_DownloadFolder. Check App State tells a downloaded month (Save As dialog) from a missing one (alert), and missing months are skipped. Throws a BusinessRuleException if no month exists. Requires the Chrome setting &quot;Ask where to save each file before downloading&quot; = ON." DisplayName="DownloadMonthly" sap:VirtualizedContainerService.HintSize="2190.4,3847.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strFilePath" />
       <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String)]" Name="listFiles" />
@@ -160,13 +162,13 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use ACME Browser" sap:VirtualizedContainerService.HintSize="2190.4,6111.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="dabcaa30-42ae-4234-bc10-94b8486f6c89" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use ACME Browser" sap:VirtualizedContainerService.HintSize="2190.4,3192" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="dabcaa30-42ae-4234-bc10-94b8486f6c89" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="2156.8,5871.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="2156.8,2952" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -253,13 +255,13 @@
                 <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/download" ContentHash="JxjiZcKFb0Cg8YFiHs1dig" DesignTimeRectangle="257, 230, 1425, 61" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='H1' aaname='*Reports - Download Monthly Report*' /&gt;" Guid="c538d30b-754f-4000-9798-01ec4f29fbe9" ImageBase64="" InformativeScreenshot="c30dd7740621bf9203820c8330992f4c.png" Reference="esfstfqK_U2X2WiTSNQprA/KcZBs7Zc2k20-2Iwuy1YIA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Download Monthly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
               </uix:NCheckState.Target>
             </uix:NCheckState>
-            <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="For Each Month" sap:VirtualizedContainerService.HintSize="2123.2,3008" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[Enumerable.Range(1, 12)]">
+            <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="For Each Month" sap:VirtualizedContainerService.HintSize="2123.2,2471.2" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[Enumerable.Range(1, 12)]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="x:Int32">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="x:Int32" Name="intMonth" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="2121.6,2877.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="2121.6,2372.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -343,9 +345,9 @@
                         </uix:VerifyExecutionOptions>
                       </uix:NClick.VerifyOptions>
                     </uix:NClick>
-                    <uix:NCheckState DisplayName="Check Save As Appears" sap:VirtualizedContainerService.HintSize="2088,1752" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="dabcaa30-42ae-4234-bc10-94b8486f6c89" Timeout="5" Version="V4">
+                    <uix:NCheckState DisplayName="Check Save As Appears" sap:VirtualizedContainerService.HintSize="2088,1247.2" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="dabcaa30-42ae-4234-bc10-94b8486f6c89" Timeout="5" Version="V4">
                       <uix:NCheckState.IfExists>
-                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,1510.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,1005.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -381,24 +383,42 @@
                               </uix:VerifyExecutionOptions>
                             </uix:NClick.VerifyOptions>
                           </uix:NClick>
-                          <ui:RetryScope RetriedExceptionsLogLevel="{x:Null}" DisplayName="Wait For File Saved" sap:VirtualizedContainerService.HintSize="616,593.6" sap2010:WorkflowViewState.IdRef="RetryScope_1" LogRetriedExceptions="False" NumberOfRetries="10" RetryInterval="00:00:01">
+                          <ui:RetryScope RetriedExceptionsLogLevel="{x:Null}" DisplayName="Wait For File Saved" sap:VirtualizedContainerService.HintSize="486.4,670.4" sap2010:WorkflowViewState.IdRef="RetryScope_1" LogRetriedExceptions="False" NumberOfRetries="10" RetryInterval="00:00:01">
                             <ui:RetryScope.ActivityBody>
                               <ActivityAction>
-                                <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="484.8,387.2" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="484.8,496" sap2010:WorkflowViewState.IdRef="Sequence_17">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[Not File.Exists(strFilePath)]" DisplayName="If File Not Saved Yet" sap:VirtualizedContainerService.HintSize="451.2,327.2" sap2010:WorkflowViewState.IdRef="If_2">
+                                  <If Condition="[Not File.Exists(strFilePath)]" DisplayName="If File Not Saved Yet" sap:VirtualizedContainerService.HintSize="451.2,436" sap2010:WorkflowViewState.IdRef="If_2">
                                     <If.Then>
-                                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,282.4" sap2010:WorkflowViewState.IdRef="Sequence_18">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <Throw DisplayName="Throw File Not Saved Yet" Exception="[New Exception(&quot;File not saved yet: &quot; + strFilePath)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_6" />
+                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;File not saved yet: &quot; + strFilePath]" />
+                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                                          <ui:CommentOut.Body>
+                                            <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="649.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <Throw DisplayName="Throw File Not Saved Yet" Exception="[New Exception(&quot;File not saved yet: &quot; + strFilePath)]" sap:VirtualizedContainerService.HintSize="616,113.6" sap2010:WorkflowViewState.IdRef="Throw_6" />
+                                            </Sequence>
+                                          </ui:CommentOut.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:CommentOut>
                                       </Sequence>
                                     </If.Then>
                                   </If>
